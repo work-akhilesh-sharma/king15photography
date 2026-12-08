@@ -62,8 +62,15 @@ const services = [
       "Personal Branding",
     image: "/services/IMG_6180.PNG",
   },
+  {
+    title: "Live Match Coverage",
+    category: "Live Match Coverage",
+    description:
+      "LBW, replay, umpire, and other custom services are also available",
+    image: "/services/cricket_professional_shoot.png",
+  },
 ];
-
+// cricket_professional_shoot.png
 export default function ServicesPage() {
 
   const [animateLabels, setAnimateLabels] = useState(false);
@@ -102,17 +109,18 @@ export default function ServicesPage() {
                   </span>
                   <h2>{service.title}</h2>
                   <p>{service.description}</p>
-                  <Link
-                    href="https://www.instagram.com/king15_photography?obrf=aG9mZjd3Ym8yNG1l"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    aria-label="KING15 Photography on Instagram"
-                  >
-                    <span className={styles.explore}>
-                      EXPLORE SERVICE ↗
-                    </span>  
-                  </Link>
+                  <span className={styles.explore}>
+                    EXPLORE SERVICE ↗
+                  </span>   
                 </div>
+                <Link
+                  className={styles.cardLink}
+                  href="https://www.instagram.com/king15_photography?obrf=aG9mZjd3Ym8yNG1l"
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  aria-label="KING15 Photography on Instagram"
+                  >
+                </Link>
               </article>
                 ))}
             </div>

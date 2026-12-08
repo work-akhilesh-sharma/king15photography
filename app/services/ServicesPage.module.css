@@ -315,6 +315,20 @@
   letter-spacing: 1.5px;
 }
 
+/* Whole-card link */
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* above .overlay (z-index: 1) */
+  display: block;
+  cursor: pointer;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
 /* Tablets */
 @media (max-width: 1024px) {
   .grid {
