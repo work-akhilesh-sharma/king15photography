@@ -1,21 +1,31 @@
+/* =========================================
+   MAIN PAGE
+========================================= */
+
 .page {
   position: relative;
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
   overflow-x: hidden;
-  background: #050505;
+  background: #080808;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 /* =========================================
-   BACKGROUND
+   HOME HERO
 ========================================= */
 
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
 .background {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 0;
 
   background-image: url("/images/home.jpg");
   background-position: center;
@@ -24,9 +34,10 @@
 }
 
 .overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
 
   background:
     linear-gradient(
@@ -34,112 +45,268 @@
       rgba(0, 0, 0, 0.72) 0%,
       rgba(0, 0, 0, 0.35) 45%,
       rgba(0, 0, 0, 0.72) 100%
-    ),
-    rgba(0, 0, 0, 0.25);
+    );
 }
 
 /* =========================================
-   VERTICAL LINKS
+   VERTICAL NAVIGATION
 ========================================= */
-
-.verticalLink {
-  position: fixed;
-
-  z-index: 25;
+.contactRight,
+.exploreRight {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
 
   width: 150px;
-  height: 450px;
-
-  border: 0;
-
-  background: transparent;
-
-  color: rgba(255, 255, 255, 0.5);
-
-  cursor: pointer;
+  height: 100%;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 5px;
 
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  writing-mode: vertical-lr;
+  transform: translateY(-50%) rotate(180deg);
 
-  transition: opacity 0.25s ease;
+  /* border-right: 1px solid rgba(255, 255, 255, 0.25); */
+  
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.45);
+  
+  cursor: pointer; 
+  pointer-events: auto;
+
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-.verticalLink:hover {
-  opacity: 0.7;
-  color: #fff;
+.contactRight::after,
+.exploreRight::after {
+  content: "";
+  /* position: absolute; */
+  right: 0;
+  top: 0;
+
+  height: 100%;
+  width: 1px;
+
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
 }
 
-.verticalLink span {
+.contactRight span,
+.exploreRight span {
+  order: 3;
   font-size: 12px;
-
   font-weight: 600;
-
   letter-spacing: 0.5px;
-
-  opacity: 0.9;
+  color: inherit;
 }
 
-.verticalLink strong {
+.contactRight strong,
+.exploreRight strong {
+  order: 1;
   font-size: 42px;
-
   font-weight: 700;
-
   line-height: 0.9;
-
   letter-spacing: -1px;
+  color: inherit;
 }
 
-/* =========================================
-   HOME RIGHT CONTACT
-========================================= */
+.contactRight:hover,
+.exploreRight:hover,
+.contactRight:focus-visible,
+.exploreRight:focus-visible {
+  color: #fff;
+  border-color: #fff;
+}
 
 .contactRight {
   right: 350px;
-  top: 50%;
-
-  transform:
-    translateY(-50%)
-    rotate(180deg);
-
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
-
-/* =========================================
-   HOME RIGHT EXPLORE
-========================================= */
 
 .exploreRight {
   right: 120px;
-  top: 50%;
-
-  transform:
-    translateY(-50%)
-    rotate(180deg);
-
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+/* =========================================
+   SERVICES SECTION
+========================================= */
+
+.servicesSection {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  padding: 110px 7% 120px;
+
+  background: #080808;
+}
+
+/* SERVICES HEADER */
+
+.servicesHeader {
+  max-width: 650px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.sectionLabel {
+  display: inline-block;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+
+  color: #a5a5a5;
+  margin-bottom: 18px;
+}
+
+.servicesHeader h2 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -2px;
+
+  margin: 0 0 20px;
+}
+
+.servicesHeader p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #999;
+}
 
 /* =========================================
-   RESPONSIVE
+   SERVICES GRID
+========================================= */
+
+.servicesGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 35px 25px;
+
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SERVICE CARD
+========================================= */
+
+.serviceCard {
+  display: block;
+  min-width: 0;
+
+  color: #fff;
+  text-decoration: none;
+
+  background: #111;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-7px);
+  background: #181818;
+}
+
+/* IMAGE */
+
+.serviceImageWrapper {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+
+  transition: transform 0.6s ease;
+}
+
+.serviceCard:hover .serviceImage {
+  transform: scale(1.07);
+}
+
+.serviceNumber {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+
+  font-size: 12px;
+  letter-spacing: 2px;
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+
+  padding: 8px 12px;
+}
+
+/* CONTENT */
+
+.serviceContent {
+  padding: 22px 20px 25px;
+}
+
+.serviceCategory {
+  display: block;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.serviceContent h3 {
+  font-size: 21px;
+  font-weight: 600;
+
+  margin: 0 0 12px;
+}
+
+.serviceContent p {
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: #999;
+  margin: 0 0 22px;
+}
+
+.serviceExplore {
+  display: inline-block;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  color: #fff;
+
+  transition: color 0.3s ease;
+}
+
+.serviceCard:hover .serviceExplore {
+  color: #c9a46a;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 1100px) {
-  .header {
-    padding: 0 40px;
-  }
-
-  .navigation {
-    gap: 20px;
-  }
 
   .contactRight {
     right: 250px;
@@ -149,50 +316,25 @@
     right: 70px;
   }
 
-  .contactGrid {
-    grid-template-columns: 1fr;
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .servicesSection {
+    padding-inline: 5%;
   }
 }
 
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
 @media (max-width: 768px) {
-  .header {
-    height: 80px;
-
-    padding: 0 20px;
-  }
-
-  .navigation {
-    display: none;
-  }
-
-  .logo {
-    width: 70px;
-  }
-
-  .contactContent {
-    width: calc(100% - 100px);
-
-    padding: 0 20px;
-  }
-
-  .contactIntro {
-    margin-bottom: 50px;
-  }
-
-  .contactIntro p {
-    font-size: 15px;
-  }
-
-  .formRow {
-    grid-template-columns: 1fr;
-  }
-
-  .contactLeft {
+  .contactRight,
+  .exploreRight {
     width: 65px;
-  }
-
-  .rightPanel {
-    width: 65px;
+    height: 300px;
   }
 
   .verticalLink {
@@ -207,125 +349,121 @@
     font-size: 9px;
   }
 
-  .social {
-    left: 20px;
-    bottom: 20px;
+  .contactRight {
+    right: 125px;
   }
 
-  .copyright {
-    display: none;
-  }
-}
-
-.ashade-home {
-    position: relative;
-    min-height: 100vh;
-    background-image: url("/images/home.jpg");
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-}
-
-.success-message {
-  margin-top: 15px;
-  color: green;
-}
-
-.error-message {
-  margin-top: 15px;
-  color: red;
-}
-
-.home-hero {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr)
-    minmax(240px, 0.85fr);
-
-  min-height: 0;
-  width: 100%;
-  align-items: stretch;
-}
-
-.hero-spacer,
-.hero-image-content,
-.hero-navigation {
-  min-width: 0;
-}
-
-.hero-navigation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-}
-
-.hero-link {
-  min-width: 0;
-  min-height: 300px;
-  padding: 16px 8px;
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-
-  border-left: 1px solid rgb(255 255 255 / 18%);
-}
-
-.hero-link:last-child {
-  border-right: 1px solid rgb(255 255 255 / 18%);
-}
-
-.hero-link span {
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.hero-link strong {
-  font-size: clamp(22px, 2.8vw, 42px);
-  text-transform: uppercase;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .home-hero {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(240px, 0.9fr);
+  .exploreRight {
+    right: 15px;
   }
 
-  .hero-spacer {
-    display: none;
+  .contactRight span,
+  .exploreRight span {
+    font-size: 9px;
   }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 24px;
-    padding-block: 30px;
+  
+  .contactRight strong,
+  .exploreRight strong {
+    font-size: 25px;
   }
 
-  .hero-navigation {
+  .servicesSection {
+    padding: 75px 20px 80px;
+  }
+
+  .servicesHeader {
+    margin-bottom: 40px;
+  }
+
+  .servicesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 15px;
   }
 
-  .hero-link {
-    min-height: 210px;
-    gap: 8px;
-    padding-inline: 4px;
+  .serviceContent {
+    padding: 16px 12px 20px;
   }
 
-  .hero-link strong {
-    font-size: clamp(20px, 6vw, 32px);
+  .serviceContent h3 {
+    font-size: 17px;
   }
+
+  .serviceContent p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .serviceImageWrapper {
+    aspect-ratio: 16 / 10;
+  }
+
+  .serviceContent h3 {
+    font-size: 20px;
+  }
+
+  .servicesHeader h2 {
+    font-size: 38px;
+  }
+
+}
+
+.servicesHeader h2 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
+
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+}
+
+.servicesHeader h2:hover {
+  color: #fff;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  opacity: 0.55;
+  filter: grayscale(20%);
+
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease,
+    transform 0.6s ease;
+}
+
+.serviceCard:hover .serviceImage {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+.serviceContent h3 {
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.3s ease;
+}
+
+.serviceContent p {
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s ease;
+}
+
+.serviceCard:hover .serviceContent h3,
+.serviceCard:hover .serviceContent p {
+  color: #fff;
 }
