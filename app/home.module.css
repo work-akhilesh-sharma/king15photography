@@ -138,7 +138,7 @@
   z-index: 2;
 
   width: 100%;
-  padding: 110px 7% 120px;
+  padding: 100px 7% 90px;
 
   background: #080808;
 }
@@ -300,6 +300,227 @@
 
 .serviceCard:hover .serviceExplore {
   color: #c9a46a;
+}
+
+
+/* =========================================
+   CLIENTS SECTION
+========================================= */
+
+.clientsSection {
+  position: relative;
+  width: 100%;
+  padding: 30px 7% 40px;
+  background: #080808;
+}
+
+.clientsGrid {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.clientCard {
+  position: relative;
+  min-height: 210px;
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #5b5b5b9b;
+  border: 1px solid rgba(255, 255, 255, 0.321);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.clientCard:hover {
+  background: #818080;
+  border-color: rgba(255,255,255,0.3);
+}
+
+.clientNumber {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.clientCard h3 {
+  margin: 0 0 10px;
+  color: rgba(255,255,255,0.55);
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.clientCard:hover h3 {
+  color: #fff;
+}
+
+.clientCard p {
+  margin: 0;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.clientLogo {
+  object-fit: contain;
+
+  filter: grayscale(100%);
+  opacity: 1;
+  padding: 15px 1px;
+
+  transition:
+    filter 0.4s ease;
+    /* opacity 0.4s ease,
+    transform 0.4s ease; */
+}
+
+
+/* =========================================
+   TESTIMONIALS SECTION
+========================================= */
+
+.testimonialsSection {
+  position: relative;
+  width: 100%;
+  padding: 100px 7% 80px;
+  background: #0d0d0d;
+}
+
+.testimonialsGrid {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.testimonialCard {
+  position: relative;
+  min-width: 0;
+  padding: 35px 28px;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.35s ease, background 0.35s ease;
+  overflow: hidden;
+}
+
+.testimonialCard:hover {
+  transform: translateY(-7px);
+  background: #1b1b1b;
+}
+
+.quoteMark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 75px;
+  line-height: 0.8;
+  color: #c9a46a;
+  opacity: 0.8;
+}
+
+.testimonialReview {
+  min-height: 110px;
+  margin: 25px 0 30px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.testimonialDivider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+  margin-bottom: 22px;
+}
+
+.testimonialFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.testimonialFooter h3 {
+  margin: 0 0 7px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.testimonialFooter span {
+  color: #888;
+  font-size: 11px;
+}
+
+.testimonialProject {
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.testimonialNumber {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .clientsGrid,
+  .testimonialsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .clientsSection,
+  .testimonialsSection {
+    padding: 75px 5% 85px;
+  }
+
+  .clientsGrid,
+  .testimonialsGrid {
+    gap: 15px;
+  }
+
+  .clientCard {
+    min-height: 140px;
+    padding: 25px 12px;
+  }
+
+  .clientCard h3 {
+    font-size: 17px;
+  }
+
+  .testimonialCard {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clientsGrid,
+  .testimonialsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonialReview {
+    min-height: auto;
+  }
 }
 
 /* =========================================
